@@ -20,27 +20,25 @@
 
   var ICONS = {
     truck:
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7z" fill="currentColor"/><circle cx="6" cy="17.5" r="2" fill="currentColor" stroke="var(--apps-surface)" stroke-width="1.2"/><circle cx="17" cy="17.5" r="2" fill="currentColor" stroke="var(--apps-surface)" stroke-width="1.2"/></svg>',
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7z" fill="currentColor"/><circle cx="6" cy="17.5" r="2" fill="currentColor"/><circle cx="17" cy="17.5" r="2" fill="currentColor"/></svg>',
     home:
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>',
   };
 
   var css =
-    ":root{--apps-bg:#ffffff;--apps-surface:#ffffff;--apps-border:#dde3ea;--apps-text:#17212b;--apps-muted:#5b6b7b;--apps-accent:#1f5fa8;--apps-accent-soft:#e6eef8}" +
-    "@media (prefers-color-scheme:dark){:root{--apps-bg:#121a22;--apps-surface:#17202a;--apps-border:#2b3946;--apps-text:#e8eef4;--apps-muted:#9fb0c0;--apps-accent:#5b9be0;--apps-accent-soft:#1b3047}}" +
-    ".apps-bar{position:sticky;top:0;z-index:1000;background:var(--apps-bg);border-bottom:1px solid var(--apps-border);font-family:'Assistant','Segoe UI','Arial Hebrew',Arial,sans-serif;direction:rtl}" +
-    ".apps-bar__inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:0 20px;height:56px}" +
-    ".apps-bar__brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;color:var(--apps-text);text-decoration:none;white-space:nowrap}" +
-    ".apps-bar__brand svg{width:22px;height:22px;color:var(--apps-accent)}" +
-    ".apps-bar__list{display:flex;gap:6px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}" +
+    ":root{--apps-page:#140b0e;--apps-surface:#22121a;--apps-border:#43202b;--apps-text:#fbeff1;--apps-chip:#4a1c26;--apps-chip-text:#ffc2c8;--apps-accent:#f04d55}" +
+    ".apps-bar{position:sticky;top:0;z-index:1000;padding:16px 20px 0;background:linear-gradient(var(--apps-page) 70%,transparent);font-family:'Rubik','Segoe UI',Arial,sans-serif;direction:rtl}" +
+    ".apps-bar--in-app{position:relative;background:var(--apps-page);padding-bottom:12px}" +
+    ".apps-bar__inner{max-width:1100px;margin:0 auto;padding:8px 12px;min-height:56px;box-sizing:border-box;display:flex;align-items:center;gap:16px;background:var(--apps-surface);border:1px solid var(--apps-border);border-radius:999px}" +
+    ".apps-bar__brand{display:flex;align-items:center;gap:8px;padding:0 8px;font-weight:700;font-size:18px;color:var(--apps-text);text-decoration:none;white-space:nowrap}" +
+    ".apps-bar__brand svg{width:24px;height:24px;color:var(--apps-accent)}" +
+    ".apps-bar__list{display:flex;gap:8px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}" +
     ".apps-bar__list::-webkit-scrollbar{display:none}" +
-    ".apps-bar__link{display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;color:var(--apps-muted);text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap}" +
+    ".apps-bar__link{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;color:var(--apps-chip-text);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}" +
     ".apps-bar__link svg{width:18px;height:18px}" +
-    ".apps-bar__link:hover{background:var(--apps-accent-soft);color:var(--apps-text)}" +
-    ".apps-bar__link[aria-current=page]{background:var(--apps-accent-soft);color:var(--apps-accent)}" +
+    ".apps-bar__link:hover,.apps-bar__link[aria-current=page]{background:var(--apps-chip)}" +
     ".apps-bar__link:focus-visible,.apps-bar__brand:focus-visible{outline:2px solid var(--apps-accent);outline-offset:2px}" +
-    ".apps-bar--in-app{position:relative}" +
-    "@media (max-width:560px){.apps-bar__inner{gap:12px;padding:0 14px}.apps-bar__brand span{display:none}}";
+    "@media (max-width:560px){.apps-bar{padding:10px 10px 0}.apps-bar__inner{gap:8px}.apps-bar__brand span{display:none}}";
 
   function currentAppId() {
     var path = window.location.pathname;
@@ -69,6 +67,11 @@
       '<ul class="apps-bar__list">' + items + "</ul></div>";
     document.body.insertBefore(nav, document.body.firstChild);
   }
+
+  var font = document.createElement("link");
+  font.rel = "stylesheet";
+  font.href = "https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap";
+  document.head.appendChild(font);
 
   var style = document.createElement("style");
   style.textContent = css;
